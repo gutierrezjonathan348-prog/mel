@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Feliz Cumpleaños 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --rojo1:#ff2f92;
+  --rojo2:#ff004f;
+  --rojo3:#ff6b9e;
+  --negro:#07000d;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Poppins', sans-serif;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+
+  background:
+    radial-gradient(60% 60% at 15% 30%, var(--rojo1), transparent 55%),
+    radial-gradient(55% 55% at 85% 70%, var(--rojo2), transparent 50%),
+    radial-gradient(70% 70% at 50% 50%, var(--rojo3), transparent 60%),
+    linear-gradient(180deg, var(--negro), #140018);
+
+  background-size:300% 300%;
+  animation:lava 10s ease-in-out infinite;
+}
+
+@keyframes lava{
+  0%{background-position:0% 0%}
+  50%{background-position:100% 100%}
+  100%{background-position:0% 0%}
+}
+
+/* IMAGEN INICIAL */
+#startImg{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(1);
+  max-width:90vw;
+  max-height:90vh;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.8);
+  cursor:pointer;
+  transition:.4s;
+  z-index:999;
+  display:block;
+}
+
+#startImg:hover{
+  transform:translate(-50%,-50%) scale(1.05);
+}
+
+/* CARTA */
+.card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);
+  max-width:650px;
+  transition:.6s;
+  z-index:5;
+}
+
+.card.show{
+  transform:translate(-50%,-50%) scale(1);
+}
+
+button{
+  margin-top:20px;
+  padding:14px 30px;
+  border:none;
+  border-radius:12px;
+  background: linear-gradient(135deg,var(--rojo1),var(--rojo2));
+  color:white;
+  cursor:pointer;
+}
+
+/* CORAZONES */
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  to{
+    transform:translate(var(--x), var(--y)) scale(0);
+    opacity:0;
+  }
+}
+
+/* EMOJIS */
+.falling-area{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.emoji{
+  position:absolute;
+  top:-10vh;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  from{transform:translateY(-10vh) rotate(0deg)}
+  to{transform:translateY(120vh) rotate(360deg)}
+}
+
+/* Guitarras */
+@keyframes guitarMove{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+  100%{transform:translateY(0)}
+}
+
+.guitar{
+  position:fixed;
+  bottom:0;
+  width:190px;
+  display:none;
+  animation:guitarMove .5s infinite;
+}
+
+.guitar.left{left:10px}
+.guitar.right{right:10px; transform:scaleX(-1)}
+
+</style>
+</head>
+
+<body>
+
+<!-- IMAGEN PRIMERO -->
+<img src="3.png" id="startImg">
+
+<!-- CARTA DESPUÉS -->
+<div class="card" id="card">
+  <h1>🎂 ¡Feliz Cumpleaños Melani! 🎂</h1>
+<p>Feliz cumpleaños, mi niña hermosa .
+hoy quiero felicitar a una hermosa niña que me cautiva solamente con su voz, no traigo regalo envuelto 
+por que mis planes es desenvolverte poco a poco como bajando desde tus pechos prerfectos 
+hasta tu hermosa cintura para qu poco a poco suba el calor y yo deilitarme con tu hermosa figura,
+si algun dia te aburres de tus sostenes aqui tengo 2 manos que tepueden ayudarte y con mucho gusto
+¡Hoy todos celebran tu cumpleaños mientras yo celebro que seas tu la que me tiene cautivado y loco
+por ti !✨</p>
+  <button id="playBtn">🎵 Reproducir música</button>
+</div>
+
+<div class="falling-area" id="fallingArea"></div>
+
+<img src="2.gif" class="guitar left" id="guitarL">
+<img src="2.gif" class="guitar right" id="guitarR">
+
+<audio id="music" loop>
+  <source src="1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const startImg = document.getElementById('startImg');
+const card = document.getElementById('card');
+
+const music = document.getElementById('music');
+const area = document.getElementById('fallingArea');
+const guitarL = document.getElementById('guitarL');
+const guitarR = document.getElementById('guitarR');
+
+/* CLICK EN IMAGEN */
+startImg.addEventListener('click', ()=>{
+  startImg.style.display='none';
+  card.classList.add('show');
+});
+
+/* CORAZONES */
+function explodeHearts(){
+  for(let i=0;i<20;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent='💖';
+    h.style.left='50%';
+    h.style.top='50%';
+    h.style.setProperty('--x',(Math.random()*300-150)+'px');
+    h.style.setProperty('--y',(Math.random()*300-150)+'px');
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1000);
+  }
+}
+
+/* EMOJIS */
+const emojis=['🎉','🎈','🥳','✨','🎂'];
+let rainInterval=null;
+
+function createEmoji(){
+  const e=document.createElement('div');
+  e.className='emoji';
+  e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*100+'%';
+  e.style.fontSize=(26+Math.random()*22)+'px';
+  e.style.animationDuration=(2+Math.random()*1.2)+'s';
+  area.appendChild(e);
+  e.addEventListener('animationend',()=>e.remove());
+}
+
+/* BOTÓN */
+document.getElementById('playBtn').addEventListener('click',()=>{
+  music.play();
+
+  explodeHearts();
+
+  guitarL.style.display='block';
+  guitarR.style.display='block';
+
+  if(!rainInterval){
+    rainInterval=setInterval(createEmoji,120);
+  }
+});
+</script>
+
+</body>
+</html>
